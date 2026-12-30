@@ -16,6 +16,7 @@ _test_paths = [
     _package_path / "tests" / "ddpm",
     _package_path / "tests" / "dit",
     _package_path / "tests" / "fm",
+    _package_path / "tests" / "wsp",
 ]
 """Test directories."""
 

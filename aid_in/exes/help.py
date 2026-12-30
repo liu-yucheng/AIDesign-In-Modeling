@@ -30,7 +30,7 @@ Help: aid-in help
 
 info = r"""
 
-Usage: aid-in <gan|ddpm|dit|fm|...> <command> ...
+Usage: aid-in <gan|ddpm|dit|fm|wsp|...> <command> ...
 ==== Commands ====
 help:
     When:   You need help info. For example, now.
@@ -54,6 +54,10 @@ fm:
     When:   You want to work with flow matching models.
     How-to: aid-in fm <command> ...
     Help:   aid-in fm help
+wsp:
+    When:   You want to directly program the weights of pre-trained GAN, DDPM, DiT, or FM models.
+    How-to: aid-in wsp <command> ...
+    Help:   aid-in wsp help
 
 """.strip()
 """Primary info to display."""

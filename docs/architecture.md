@@ -64,6 +64,16 @@ aid_in/
       status.py
       train.py
       welcome.py
+    wsp/
+      __init__.py
+      apply.py
+      diff.py
+      evaluate.py
+      help.py
+      info.py
+      inspect.py
+      program.py
+      schema.py
   libs/
     __init__.py
     defaults.py
@@ -71,6 +81,8 @@ aid_in/
     offloading.py
     pack_info.py
     pretrained.py
+    wsp/
+      __init__.py
     gan/
       __init__.py
     ddpm/
@@ -88,6 +100,7 @@ aid_in/
     ddpm/
     dit/
     fm/
+    wsp/
 aid_in_default_configs/
   app_data/
   gan_export/
@@ -118,6 +131,7 @@ The model group executables are:
 - `aid_in/exes/ddpm/__init__.py` for the `aid-in ddpm <command> ...` commands.
 - `aid_in/exes/dit/__init__.py` for the `aid-in dit <command> ...` commands.
 - `aid_in/exes/fm/__init__.py` for the `aid-in fm <command> ...` commands.
+- `aid_in/exes/wsp/__init__.py` for the `aid-in wsp <command> ...` commands.
 
 `aid_in/exes/help.py` and `aid_in/exes/info.py` implement the top-level help and info commands.
 
@@ -148,6 +162,22 @@ source tensor whose name and shape match the target model.
 Missing source keys and shape mismatches keep the target initialization.
 The GAN, DDPM, DiT, and FM modeler base classes apply the helper during fresh training initialization and record a
 match report in the training log.
+
+`aid_in/libs/wsp/` implements weight-space programming for pre-trained GAN, DDPM, DiT, and FM models.
+`model_state.py` detects the model family, resolves model parts and state archives, selects raw or EMA slots, and
+writes a new model folder without changing the source folder.
+`operations.py` and `program.py` validate and execute declarative JSON weight-space programs with regular-expression
+and slice targeting, deterministic noise, low-rank updates, task vectors, interpolation, copying, pruning,
+normalization, and guards.
+`inspection.py` and `comparison.py` expose architecture summaries, tensor catalogs, tensor statistics, and weight
+diffs.
+`evaluation.py` generates fixed-noise samples from a base model and an edited model and saves metrics and preview
+grids.
+`language_model.py` and `agent.py` implement the OpenAI-compatible chat completion planner and the closed-loop agent.
+Programmed model folders store `wsp_program.json`, `wsp_report.json`, optional `wsp_programs.json`, and optional
+`WSP-Results/` evaluation outputs.
+The `aid-in wsp` commands are `help`, `info`, `schema`, `inspect`, `apply`, `program`, `evaluate`, and `diff`.
+The complete design, literature review, and references are in `docs/weight-space-programming.md`.
 
 # GAN Subpackage
 
