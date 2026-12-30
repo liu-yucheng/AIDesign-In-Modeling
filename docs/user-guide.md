@@ -16,7 +16,7 @@ AIDesign-In-Modeling uses `uv` and Python 3.12.
 All commands run through the unified `aid-in` console script.
 
 ```text
-uv run aid-in <gan|ddpm|dit|fm|...> <command> ...
+uv run aid-in <gan|ddpm|dit|fm|wsp|...> <command> ...
 ```
 
 The top-level commands are:
@@ -27,6 +27,7 @@ The top-level commands are:
 - `ddpm <command> ...` runs a DDPM command.
 - `dit <command> ...` runs a DiT command.
 - `fm <command> ...` runs an FM command.
+- `wsp <command> ...` runs a weight-space programming command.
 
 The GAN, DDPM, DiT, and FM model groups share the following commands:
 
@@ -195,6 +196,47 @@ and 64 by 64 resolutions.
 The training log records the matched parameter count, matched tensor count, skipped shape mismatch count, missing key
 count, unexpected source key count, source state file, and selected weight type.
 The run stops with an error when no target parameter tensor matches the source state.
+
+# Weight-Space Programming
+
+The `aid-in wsp` command group directly programs the weights of pre-trained GAN, DDPM, DiT, and FM models.
+The source model folder is never changed.
+Each application writes a new model folder with the programmed weights and provenance files.
+
+The WSP commands are:
+
+- `aid-in wsp help` prints the WSP command help page.
+- `aid-in wsp info` prints package information.
+- `aid-in wsp schema` prints the operation schema, guards, and an example program.
+- `aid-in wsp inspect <path-to-model>` prints the architecture, tensor catalog, and weight statistics as JSON.
+- `aid-in wsp apply <path-to-model> <path-to-program> <path-to-output-model>` applies a JSON program.
+- `aid-in wsp program <path-to-model> <instruction> <path-to-output-model>` runs the language model agent.
+- `aid-in wsp evaluate <path-to-base-model> <path-to-edited-model>` compares fixed-noise generated samples.
+- `aid-in wsp diff <path-to-base-model> <path-to-edited-model>` prints tensor-level weight differences.
+
+A weight-space program is a JSON object with an ordered `operations` list.
+Each operation has an `op` name, a `params` regular expression searched in tensor names, and optional fields.
+The supported operations are `scale`, `shift`, `fill`, `clamp`, `add_noise`, `normalize`, `low_rank_add`, `prune`,
+`task_vector`, `interpolate`, and `copy`.
+The `slice` field selects a tensor slice for elementwise operations.
+The `part` field selects a model part; the default is `denoiser` for DDPM, DiT, and FM models and `generator` for GAN
+models.
+The `weight_type` field selects `auto`, `model`, or `ema` slot edits; `auto` edits both raw and EMA slots when both
+exist.
+The optional `guards` object supports `require_finite`, `max_changed_fraction`, `max_relative_change`, and
+`preserve`.
+
+The `aid-in wsp program` command uses an OpenAI-compatible chat completion endpoint.
+Set `AID_IN_WSP_LLM_API_KEY`, and optionally set `AID_IN_WSP_LLM_BASE_URL`, `AID_IN_WSP_LLM_MODEL`, and
+`AID_IN_WSP_LLM_TIMEOUT_SECONDS`.
+The agent sends the model summary and tensor catalog to the planner, applies each accepted program, and feeds guard
+or evaluation results back to the next iteration.
+Use `--evaluate` to generate fixed-noise samples as feedback; `--sample-count`, `--steps`, `--seed`, and `--device`
+control the evaluation.
+The agent writes `wsp_program.json`, `wsp_programs.json`, `wsp_report.json`, and optional `WSP-Results/` previews.
+
+The full operation reference, literature review, controls, and references are in
+[docs/weight-space-programming.md](weight-space-programming.md).
 
 # Memory Planning and Offloading
 
