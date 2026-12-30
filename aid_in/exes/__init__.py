@@ -18,7 +18,7 @@ _stderr = sys.stderr
 
 # -
 
-brief_usage = "aid-in <gan|ddpm|dit|fm|...> ..."
+brief_usage = "aid-in <gan|ddpm|dit|fm|wsp|...> ..."
 """Brief usage."""
 
 usage = rf"""
@@ -90,7 +90,7 @@ def _run_command():
         info_command = importlib.import_module("aid_in.exes.info")
         info_command.argv_copy = argv_copy
         info_command.run()
-    elif command in ("gan", "ddpm", "dit", "fm"):
+    elif command in ("gan", "ddpm", "dit", "fm", "wsp"):
         _run_model_group(command)
     else:
         print(unknown_cmd_info.format(command), file=_stderr)
