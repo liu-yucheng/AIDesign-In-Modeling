@@ -103,18 +103,21 @@ A subagent that writes one of those languages follows that section of the guide.
   and exports GAN, DDPM, DiT, FM, and later model types.
 - The Python package is `aid_in`.
   It has `exes/` for command executables and `libs/` for reusable libraries.
-  `exes/` holds the root command, the top-level help and info commands, and the model command subpackages
-  `gan/`, `ddpm/`, `dit/`, and `fm/`.
-  `libs/` holds the shared library modules and the model library subpackages `gan/`, `ddpm/`, `dit/`, and `fm/`.
+  `exes/` holds the root command, the top-level help and info commands, the model command subpackages
+  `gan/`, `ddpm/`, `dit/`, and `fm/`, and the weight-space programming command subpackage `wsp/`.
+  `libs/` holds the shared library modules, the model library subpackages `gan/`, `ddpm/`, `dit/`, and `fm/`, and the
+  weight-space programming library subpackage `wsp/`.
 - `aid_in_default_configs/` holds the default model, export, app data, and test data for GAN, DDPM, DiT, and FM.
 - `.aid_in_appdata/` holds the local command status data.
 - `.aid_in_test_data/` holds the local test data.
 - Manage Python 3.12 dependencies with `uv`.
   Use `uv sync` to create `.venv` and install the package in editable mode.
   Use `uv lock` after a dependency or hardware change.
-- Run a command with `uv run aid-in <gan|ddpm|dit|fm|...> <command> ...`.
+- Run a command with `uv run aid-in <gan|ddpm|dit|fm|wsp|...> <command> ...`.
   The GAN, DDPM, DiT, and FM commands are `help`, `info`, `create`, `status`, `model`, `dataset`, `train`, `generate`,
   `export`, `reset`, and `welcome`.
+  The weight-space programming commands are `help`, `info`, `schema`, `inspect`, `apply`, `program`, `evaluate`, and
+  `diff`.
 - Run the test suite with `uv run pytest`.
   Run the formatting and lint checks with `uv run ruff format .` and `uv run ruff check .`.
 - The checked-in `pyproject.toml` targets the CPU-only PyTorch wheel index.
@@ -160,6 +163,12 @@ A subagent that writes one of those languages follows that section of the guide.
   schedule with warmup.
   The flow matching schedule, ODE solvers, and time profiles are in `aid_in/libs/fm/flow_matching.py`.
 - Keep ONNX and TorchScript export working for the default GAN, DDPM, DiT, and FM models.
+- `aid_in/libs/wsp/` implements declarative weight-space programs, guards, model state saving, inspection, comparison,
+  evaluation, the OpenAI-compatible language model planner, and the closed-loop agent for pre-trained GAN, DDPM, DiT,
+  and FM models.
+  Programmed model folders store `wsp_program.json`, `wsp_report.json`, optional `wsp_programs.json`, and optional
+  `WSP-Results/` evaluation outputs.
+  The weight-space programming notes and references are in `docs/weight-space-programming.md`.
 - Training writes evaluation results to the model workspace `Evaluation/` folder.
   The folder holds `training_vs_generated_25_5x5.png`, `evaluation_metrics.json`, `evaluation_metrics.csv`, and
   `training_vs_generated_histograms.png` for DDPM, DiT, and FM training.
@@ -179,6 +188,8 @@ Do not expand them in every sentence.
 - DDPM: denoising diffusion probabilistic model.
 - DiT: Diffusion Transformer.
 - FM: flow matching.
+- WSP: weight-space programming.
+- LLM: large language model.
 - OT-CFM: optimal-transport conditional flow matching.
 - ODE: ordinary differential equation.
 - EMA: exponential moving average.

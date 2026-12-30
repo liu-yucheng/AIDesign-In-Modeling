@@ -25,7 +25,7 @@ The project metadata and dependency pins are in `pyproject.toml` and `uv.lock`.
 
 # Usage
 
-Run the application from the repository root with `uv run aid-in <gan|ddpm|dit|fm|...> <command> ...`.
+Run the application from the repository root with `uv run aid-in <gan|ddpm|dit|fm|wsp|...> <command> ...`.
 
 The top-level commands are:
 
@@ -35,6 +35,7 @@ The top-level commands are:
 - `uv run aid-in ddpm help` shows the DDPM command help page.
 - `uv run aid-in dit help` shows the DiT command help page.
 - `uv run aid-in fm help` shows the FM command help page.
+- `uv run aid-in wsp help` shows the weight-space programming command help page.
 
 Each model group supports the same commands:
 
@@ -57,7 +58,7 @@ start a DDPM generation session, run `uv run aid-in dit export <path-to-export>`
 # Help Page
 
 ```text
-Usage: aid-in <gan|ddpm|dit|fm|...> <command> ...
+Usage: aid-in <gan|ddpm|dit|fm|wsp|...> <command> ...
 ==== Commands ====
 help:
     When:   You need help info. For example, now.
@@ -81,6 +82,10 @@ fm:
     When:   You want to work with flow matching models.
     How-to: aid-in fm <command> ...
     Help:   aid-in fm help
+wsp:
+    When:   You want to directly program the weights of pre-trained GAN, DDPM, DiT, or FM models.
+    How-to: aid-in wsp <command> ...
+    Help:   aid-in wsp help
 ```
 
 # Package Layout
@@ -93,6 +98,8 @@ The Python package is `aid_in`.
 - `aid_in.libs.ddpm` is the DDPM library subpackage.
 - `aid_in.libs.dit` is the DiT library subpackage.
 - `aid_in.libs.fm` is the flow matching library subpackage.
+- `aid_in.libs.wsp` is the weight-space programming library subpackage.
+- `aid_in.exes.wsp` holds the weight-space programming command subpackage.
 
 The default configuration folder is `aid_in_default_configs/`.
 The local app data folder is `.aid_in_appdata/`.
@@ -139,6 +146,10 @@ Every residual convolution uses reflection padding by default.
 - ONNX and TorchScript model export for the default GAN, DDPM, DiT, and FM models.
 - Pre-trained weight reuse for GAN, DDPM, DiT, and FM models with shape-compatible tensor matching,
   raw or exponential moving average source weights, and reuse summaries in the training log.
+- Weight-space programming for pre-trained GAN, DDPM, DiT, and FM models with declarative JSON programs,
+  regex and sliced tensor targeting, task vectors, low-rank updates, pruning, normalization, and guards.
+- Language model powered weight-space agent with OpenAI-compatible chat completion support, closed-loop sample
+  evaluation, provenance files, weight diffs, and preview grids.
 - Automatic training memory planning for GPU-resident training, GPU activation checkpointing and gradient accumulation,
   CPU activation offloading, and SSD activation offloading.
 - A `switch-offload-mode.bash` helper for switching the default training offload mode.
@@ -174,6 +185,7 @@ The project documentation is in the `docs/` directory.
 - [Architecture](docs/architecture.md)
 - [Algorithms](docs/algorithms.md)
 - [FM research notes](docs/fm-research.md)
+- [Weight-space programming notes](docs/weight-space-programming.md)
 - [Development guide](docs/development.md)
 
 # Other `README` Files
@@ -208,6 +220,8 @@ The GAN references cover the adversarial loss, prediction methods, and Wasserste
 The DDPM references cover denoising diffusion probabilistic models and improved diffusion schedules.
 The DiT references cover the Multimodal Diffusion Transformer, Diffusion Transformers, Attention Residuals, and
 Karras preconditioning.
+The weight-space programming notes in [docs/weight-space-programming.md](docs/weight-space-programming.md) list the
+weight-space programming literature, weight editing methods, and downloaded reference files.
 
 ## Copyright
 
